@@ -446,9 +446,14 @@
   }
 
   #developers li img {
-    flex: 0 0 56px;
-    width: 56px !important;
-    height: 56px !important;
+    flex: 0 0 96px;
+    width: 96px !important;
+    height: 96px !important;
+    object-fit: cover !important;
+  }
+
+  #developers li span {
+    min-width: 0;
   }
 
   #references li {
@@ -472,6 +477,13 @@
 }
 
 @media (min-width: 901px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
+  }
+
   nav > .mobile-nav-toggle {
     display: none;
   }
