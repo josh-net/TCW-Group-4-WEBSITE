@@ -318,9 +318,10 @@ document.addEventListener('DOMContentLoaded', async function() {
         if (navEnd !== -1) {
           let navMarkup = template.slice(navStart, navEnd);
           if (!navMarkup.includes('class="mobile-nav"')) {
+            const desktopMenu = window.matchMedia('(min-width: 901px)').matches ? ' open' : '';
             navMarkup = navMarkup.replace(
               /(<a href="#home"[^>]*>Beyond the Label<\/a>)(\s*)(<div\s)/,
-              '$1$2<details class="mobile-nav"><summary aria-label="Toggle navigation menu">Menu</summary>$3'
+              '$1$2<details class="mobile-nav"' + desktopMenu + '><summary aria-label="Toggle navigation menu">Menu</summary>$3'
             );
             navMarkup = navMarkup.replace(/<div style="display:flex;flex-wrap:wrap;gap:4px 20px">/, '<div class="mobile-nav-panel" style="display:flex;flex-wrap:wrap;gap:4px 20px">');
             navMarkup += '</details>';
